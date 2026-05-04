@@ -1,0 +1,790 @@
+/* =========================================
+   合并后的样式表 (style.css) - 最终修复版
+   修复重点：产品卡片绝对等高 + 按钮底部对齐
+   ========================================= */
+
+/* ==================== 
+   1. Base Styles 
+   ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+    line-height: 1.6;
+    overflow-x: hidden; 
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ==================== 
+   2. Common Components 
+   ==================== */
+
+/* --- 导航栏 --- */
+header {
+    background: #000;
+    padding: 20px 0;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    height: 50px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #ccc;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+.btn-nav-contact {
+    color: #00d0ff !important;
+    font-weight: 700 !important;
+}
+
+/* --- 通用区块设置 --- */
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 50px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5); 
+}
+
+/* =========================================
+   🔥 [最终版] 产品卡片布局 - 使用 ID 选择器确保生效
+   ========================================= */
+
+/* 1. 网格容器：使用 #products 确保最高优先级 */
+
+        /* =========================================
+           [核心修复] 产品卡片等高与按钮对齐 (最终版)
+           ========================================= */
+        .page-products .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: stretch; /* ✅ 确保每行的卡片高度一致 */
+        }
+
+        .page-products .product-card {
+            display: flex;             /* 启用 Flex 布局 */
+            flex-direction: column;    /* 垂直排列 */
+            flex: 1 1 300px;           /* 自适应宽度 */
+            max-width: 350px;          /* 最大宽度 */
+            /* 删除 height: 100%，让 flex 自动处理，或者保留也没事，关键是子元素 */
+            background: #111;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #222;
+            min-height: 0; /* ✅ 防止溢出 */
+min-height: 450px;   /* 根据你设计稿调整这个值 */
+    height: 100%;        /* 确保占满父容器分配的空间 */
+        }
+
+        /* ✅ 【新增】强制图片高度一致，这是之前缺失的关键！ */
+        .product-img {
+            width: 100%;
+            height: 250px;             /* ✅ 固定高度，所有图片一样高 */
+            object-fit: cover;         /* ✅ 裁剪图片以适应，不变形 */
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+
+        .product-info {
+            display: flex;             /* 启用 Flex 布局 */
+            flex-direction: column;    /* 垂直排列 */
+            flex-grow: 1;              /* ✅ 关键：自动占满剩余空间 */
+            padding: 20px;
+            min-height: 0;             /* ✅ 防止内容溢出 */
+        }
+
+        .text-link {
+            margin-top: auto;          /* ✅ 关键：将链接推到最底部 */
+            align-self: flex-start;
+            font-weight: 600;
+            color: #00d0ff;
+            text-decoration: none;
+            padding-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .text-link:hover {
+            color: #fff;
+        }
+        
+        /* 移动端适配：图片高度可适当减小 */
+        @media (max-width: 768px) {
+            .product-img {
+                height: 200px;
+            }
+        }
+
+/* =========================================
+   其他组件样式 (保持原样)
+   ========================================= */
+
+/* --- 通用表单样式 --- */
+.quote-form {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #111;
+    padding: 40px;
+    border-radius: 12px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 16px;
+    outline: 0;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #00d0ff;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-btn {
+    width: 100%;
+    padding: 15px;
+    background: #0099CC; 
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.form-btn:hover {
+    background: #0077A3;
+}
+
+/* ==================== 
+   3. Index Page Specifics 
+   ==================== */
+
+/* --- Hero 轮播图区域 --- */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    background: #111;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 20px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5); 
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    color: #eee;
+}
+
+/* --- 按钮统一样式 --- */
+.hero-btns {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background-color: #007BFF; 
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 10px 28px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-secondary:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-2px);
+}
+
+/* 轮播图箭头 */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s;
+    user-select: none;
+}
+
+.slider-arrow.prev { left: 30px; }
+.slider-arrow.next { right: 30px; }
+.slider-arrow:hover { 
+    background: #00d0ff; 
+    color: #000;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* --- Data Bar --- */
+.data-bar {
+    background: #0a0a0a;
+    padding: 40px 0;
+    border-bottom: 1px solid #222;
+    border-top: 1px solid #222;
+}
+
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.data-item i {
+    font-size: 32px;
+    color: #00d0ff;
+    margin-bottom: 10px;
+}
+
+.data-item h3 {
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.data-item p {
+    color: #888;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.data-item:nth-child(1) i,
+.data-item:nth-child(3) i {
+    color: #00d0ff; 
+}
+
+/* --- About --- */
+.about {
+    background: #111;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+.about-content p {
+    margin-bottom: 25px;
+}
+
+.about-content ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 20px;
+    display: inline-block;
+    text-align: left;
+}
+
+.about-content ul li {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    position: relative;
+    padding-left: 25px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.about-content ul li::before {
+    content: "\f058"; /* FontAwesome check-circle */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: #00d0ff;
+    font-size: 18px;
+}
+
+.about-lead {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+/* --- Why Choose --- */
+.why-choose {
+    padding: 100px 0;
+    background: #000;
+}
+
+.why-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    align-items: stretch;
+}
+
+.why-image-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 208, 255, 0.1);
+}
+
+.why-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.why-image-box:hover img {
+    transform: scale(1.05);
+}
+
+.img-caption {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-top: 10px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.why-item {
+    background: #161616;
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 3px solid #333;
+    transition: all 0.3s;
+}
+
+.why-item:hover {
+    border-left-color: #00d0ff;
+    background: #1a1a1a;
+    transform: translateX(5px);
+}
+
+.why-item.highlight {
+    background: rgba(0, 208, 255, 0.05);
+    border-left-color: #00d0ff;
+}
+
+.why-item i.icon-sm {
+    color: #00d0ff;
+    font-size: 20px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.why-item h3 {
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+.why-item p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* --- Certificates --- */
+.certificates {
+    background: #111;
+}
+
+.cert-container {
+    background: rgba(22,22,24,0.4);
+    padding: 35px 20px;
+    border-radius: 12px;
+}
+
+.cert-grid {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.cert-item {
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.cert-item:hover {
+    transform: translateY(-5px);
+}
+
+.cert-item span {
+    display: block;
+    margin-top: 10px;
+    color: #666;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.cert-img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    filter: none;
+    opacity: 1;
+    box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+/* --- Enhanced Footer --- */
+footer {
+    background: #0a0a0a;
+    padding: 60px 0 20px;
+    border-top: 1px solid #222;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 2px;
+    background: #00d0ff;
+}
+
+.footer-col p {
+    color: #888;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #888;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #00d0ff;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #888;
+    font-size: 14px;
+}
+
+.contact-list i {
+    color: #00d0ff;
+    width: 20px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #222;
+    color: #fff;
+    border-radius: 50%;
+    transition: all 0.3s;
+    font-size: 18px;
+}
+
+.social-links a:hover {
+    background: #00d0ff;
+    color: #000;
+    transform: translateY(-5px) scale(1.1);
+}
+
+.footer-bottom {
+    border-top: 1px solid #222;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #555;
+    font-size: 13px;
+}
+
+
+/* ==================== 
+   4. Responsive 
+   ==================== */
+
+/* 平板端适配 (max-width: 1024px) - 新增包裹层 */
+@media (max-width: 1024px) {
+    .why-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .why-image-box {
+        order: -1;
+        margin-bottom: 30px;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 300px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .footer-col h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .contact-list li {
+        justify-content: center;
+    }
+    
+    .nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* 手机端适配 (max-width: 768px) */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    
+    .data-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-btns {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .quote-form {
+        padding: 25px;
+    }
+    
+    /* 移动端产品卡片全宽 */
+    .product-card {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    /* 确保移动端图片高度也适配 */
+    .product-img {
+        height: 200px;
+    }
+}

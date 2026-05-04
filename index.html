@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & Meta Tags -->
+    <title>Liyatek Film | Premium Specialty Print Films Solutions</title>
+    <meta name="description" content="Liyatek Film - Your strategic partner for high-performance printable vinyl, magnetic sheets, and floor films. Strict quality inspection and global sourcing capabilities.">
+    <meta name="keywords" content="printable vinyl, magnetic film, floor graphics, removable vinyl, Liyatek Film, sourcing partner, OEM ODM">
+    <meta name="author" content="Liyatek Film">
+    
+    <!-- Open Graph (Social Media Sharing) -->
+    <meta property="og:title" content="Liyatek Film – Premium Specialty Print Films Solutions">
+    <meta property="og:description" content="Engineered for professional printers worldwide. Bubble-free, residue-free, and custom sourcing solutions.">
+    <meta property="og:image" content="images/hero-slide1.jpg">
+    <meta property="og:url" content="https://www.liyatek-film.com">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <!-- Font Awesome (Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Custom Styles for Optimizations -->
+    <style>
+        /* 1. 首屏轮播区副标题字号放大 */
+        .hero-content p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+
+        /* [新增] 2. 文字阴影优化：确保任何背景下都清晰 */
+        .hero-content h1, 
+        .hero-content p {
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        /* 3. 文字排版优化：行高调整 */
+        .service-promise p, 
+        .certificates p {
+            line-height: 1.6 !important;
+        }
+
+        /* 4. 按钮交互优化：Hover 效果 */
+        .btn-primary, 
+        .btn-secondary, 
+        .form-btn,
+        .whatsapp-float {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover, 
+        .form-btn:hover {
+            background-color: #009acd;
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0, 208, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: #fff;
+            background-color: rgba(255,255,255,0.1);
+            transform: scale(1.03);
+        }
+
+        /* Logo Hover 效果 */
+        .logo-link img {
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .logo-link:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        /* 5. 新增右下角悬浮 WhatsApp 按钮样式 */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px #666;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #1ebc57;
+            transform: scale(1.1);
+            box-shadow: 2px 2px 15px #4caf50;
+        }
+
+        .whatsapp-label {
+            position: absolute;
+            right: 70px;
+            background: #fff;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .whatsapp-float:hover .whatsapp-label {
+            opacity: 1;
+        }
+
+        /* [新增] 6. 表单输入框体验优化 */
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff; /* 强制输入文字为白色 */
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00d0ff; /* 聚焦时亮蓝色边框 */
+            box-shadow: 0 0 8px rgba(0, 208, 255, 0.4);
+            background: #222;
+        }
+
+        .form-group label {
+            color: #ccc;
+            margin-bottom: 8px;
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        /* 移动端适配悬浮按钮 */
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 24px;
+            }
+            .whatsapp-label {
+                display: none;
+            }
+        }
+
+        /* =========================================
+           [新增] 手机端自适应全局样式
+           ========================================= */
+        @media (max-width: 768px) {
+            .nav { position: relative; }
+            
+            .mobile-menu-toggle {
+                display: block !important;
+                font-size: 24px;
+                color: #fff;
+                cursor: pointer;
+                z-index: 1001;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: #0a0a0a;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                gap: 30px;
+                transition: 0.4s ease;
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .nav-links.active { left: 0; }
+            .nav-links li a { font-size: 18px; }
+
+            .hero-content h1 { font-size: 28px; margin-bottom: 15px; }
+            .hero-content p { font-size: 1rem; margin-bottom: 25px; }
+
+            .hero-btns {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+                padding: 12px 20px;
+                font-size: 15px;
+            }
+
+            section { padding: 60px 0 !important; }
+            .section-title { font-size: 24px; margin-bottom: 30px; }
+            .data-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+            .about ul { width: 100%; padding: 0 10px; }
+            
+            /* 移动端产品网格调整 */
+            .product-grid { 
+                flex-direction: column; 
+                align-items: center; 
+            }
+            .product-card {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .why-layout { flex-direction: column; }
+            .why-image-box { margin-bottom: 30px; }
+            .why-grid { grid-template-columns: 1fr; }
+            
+            .cert-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 40px;
+                text-align: center;
+            }
+            .social-links { justify-content: center; }
+            .contact-list li { justify-content: center; }
+        }
+        
+        /* [新增] 首屏副标题高亮样式类 */
+        .highlight-text {
+            color: #00d0ff;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           [核心修复] 产品卡片等高与按钮对齐
+           ========================================= */
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .product-card {
+            display: flex;             /* 启用 Flex 布局 */
+            flex-direction: column;    /* 垂直排列 */
+            flex: 1 1 300px;           /* 自适应宽度，最小300px */
+            max-width: 350px;          /* 最大宽度限制 */
+            height: 100%;              /* 填满父容器高度 */
+            background: #111;          /* 确保背景色 */
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #222;    /* 轻微边框增加质感 */
+        }
+
+        .product-info {
+            display: flex;             /* 启用 Flex 布局 */
+            flex-direction: column;    /* 垂直排列 */
+            flex-grow: 1;              /* 关键：自动占满剩余空间 */
+            padding: 20px;
+        }
+
+        .text-link {
+            margin-top: auto;          /* 关键：将链接推到最底部 */
+            align-self: flex-start;
+            font-weight: 600;
+            color: #00d0ff;
+            text-decoration: none;
+            padding-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .text-link:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="home">
+        <div class="container nav">
+            <a href="#" class="logo-link">
+                <img src="imgs/indexpic/liyatekfilm.png" alt="Liyatek Film Logo" class="logo" loading="lazy" decoding="async">
+            </a>
+            
+            <!-- 移动端汉堡菜单按钮 -->
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()" style="display: none;">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#why-choose">Why Choose Us</a></li>
+                    <li><a href="#certificates">Standards</a></li>
+                    <li><a href="#quote" class="btn-nav-contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section (Slider) -->
+    <section class="hero">
+        <!-- Slide 1 -->
+        <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('imgs/indexpic/banner1.jpg');">
+            <div class="hero-content">
+                <h1>Liyetek Film – Premium Specialty Print Films</h1>
+                <p>Vinyl Solutions for Signage, Vehicle & Decor. </p>
+                <div class="hero-btns">
+                    <a href="#quote" class="btn-primary">Get A Quote</a>
+                    <a href="#quote" class="btn-secondary">Request Samples</a>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('imgs/indexpic/banner2.jpg');">
+            <div class="hero-content">
+                <h1>Beyond the Surface</h1>
+                <p>Engineered for printability, durability and clean application.</p>
+                <div class="hero-btns">
+                    <a href="#quote" class="btn-primary">Get A Quote</a>
+                    <a href="#quote" class="btn-secondary">Request Samples</a>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('imgs/indexpic/banner3.jpg');">
+            <div class="hero-content">
+                <h1>Unlimited Application</h1>
+                <p>Custom removable, magnetic, floor & decorative films sourced to your exact specs.</p>
+                <div class="hero-btns">
+                    <a href="#quote" class="btn-primary">Get A Quote</a>
+                    <a href="#quote" class="btn-secondary">Request Samples</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Arrows -->
+        <div class="slider-arrow prev"><i class="fas fa-chevron-left"></i></div>
+        <div class="slider-arrow next"><i class="fas fa-chevron-right"></i></div>
+    </section>
+
+       <!-- Data Bar -->
+<section class="data-bar">
+    <div class="container data-grid">
+        
+        <!-- 模块 1: OEM/ODM 定制 (新增！最重要，放第一位) -->
+        <div class="data-item">
+            <i class="fas fa-cogs"></i> <!-- 齿轮图标代表定制/工程 -->
+            <h3>Full OEM & ODM</h3>
+            <p style="font-size: 0.85rem; color: #aaa;">
+                From adhesive to packaging — built to your exact specs.
+            </p>
+        </div>
+        
+        <!-- 模块 2: 低起订量 (保持第二，吸引新客户) -->
+        <div class="data-item">
+            <i class="fas fa-feather"></i> 
+            <h3>Low MOQ Support</h3>
+            <p style="font-size: 0.85rem; color: #aaa;">
+                Start Small. Trial orders welcome for new brands.
+            </p>
+        </div>
+        
+        <!-- 模块 3: 批次一致性 (替代原来的严格质检，更专业) -->
+        <div class="data-item">
+            <i class="fas fa-balance-scale"></i> <!-- 天平图标代表稳定/一致 -->
+            <h3>Batch Consistency</h3>
+            <p style="font-size: 0.85rem; color: #aaa;">
+                Every roll performs identically. Strict QC guaranteed.
+            </p>
+        </div>
+        
+        <!-- 模块 4: 一件代发 (保留！优化文案) -->
+        <div class="data-item">
+            <i class="fas fa-shipping-fast"></i> 
+            <h3>Drop Shipping Ready</h3>
+            <p style="font-size: 0.85rem; color: #aaa;">
+                No inventory needed. We ship directly to your customers.
+            </p>
+        </div>
+        
+    </div>
+</section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Who We Are</h2>
+            
+            <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+                
+               <p class="about-lead" style="margin-bottom: 20px; font-weight: 600; color: #fff;">
+                    Trusted by Global Printing & Sign Solution Providers
+                </p>
+                <p style="margin-bottom: 30px; line-height: 1.6; color: #ccc;">
+                    Liyatek Film connects professional printers with premium manufacturers. 
+                    We specialize in <strong>stable supply chains</strong>, <strong>consistent quality control</strong>, and <strong>fully customizable formulations</strong>. 
+                    From small batch trials to large-scale distribution, we offer the flexibility that big factories often cannot.
+                </p>
+                <ul style="list-style: none; padding: 0; margin: 0; display: inline-block; text-align: left;">
+                    <li style="display: flex; align-items: flex-start; margin-bottom: 15px;">
+                        <i class="fas fa-check-circle" style="color:#00d0ff; font-size: 20px; min-width: 24px; margin-right: 12px; margin-top: 3px;"></i>
+                        <span><strong>Flexible Supply:</strong> Adaptable MOQs and multi-format packaging for businesses of all sizes.</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; margin-bottom: 15px;">
+                        <i class="fas fa-check-circle" style="color:#00d0ff; font-size: 20px; min-width: 24px; margin-right: 12px; margin-top: 3px;"></i>
+                        <span><strong>Technical Expertise:</strong> Deep knowledge of eco-solvent, UV, and latex ink compatibility.</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; margin-bottom: 15px;">
+                        <i class="fas fa-check-circle" style="color:#00d0ff; font-size: 20px; min-width: 24px; margin-right: 12px; margin-top: 3px;"></i>
+                        <span><strong>Global Reach:</strong> Serving distributors and print shops across continents with reliable logistics.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+        <!-- Products Section -->
+<section id="products" class="products">
+    <div class="container">
+        <h2 class="section-title">Our Products</h2>
+        
+        <!-- 
+           关键修改：直接在父容器写死样式 
+           1. display: flex + flex-wrap: wrap (排版)
+           2. align-items: stretch (强制拉伸子元素高度一致)
+           3. gap: 30px (间距)
+        -->
+        <div class="product-grid" style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; align-items: stretch;">
+            
+            <!-- Product 1 -->
+            <!-- 关键修改：直接给卡片写死 min-height: 550px (根据内容预估)，确保底线高度 -->
+            <div class="product-card" style="display: flex; flex-direction: column; flex: 1 1 300px; max-width: 350px; background: #111; border-radius: 8px; overflow: hidden; border: 1px solid #222; min-height: 550px; height: 100%;">
+                <img src="imgs/indexpic/removable.png" alt="Vehicle Graphics Wraps and Magnetic Car Signs" class="product-img" loading="lazy" decoding="async" style="width: 100%; height: 250px; object-fit: cover; display: block; flex-shrink: 0;">
+                
+                <!-- 关键修改：content 区域 flex-grow: 1 撑满剩余空间 -->
+                <div class="product-info" style="display: flex; flex-direction: column; flex-grow: 1; padding: 20px; height: 100%;">
+                    <h3 style="margin-top: 0;">Vehicle Graphics & Wraps</h3>
+                    <p style="flex-grow: 1;">High-performance air-release vinyls for bubble-free vehicle wrapping. <strong>Includes Magnetic Car Signs</strong> and printable signage media.</p>
+                    <p class="product-meta" style="font-size: 0.9em; color: #ccc; margin-bottom: 15px;"><i class="fas fa-info-circle"></i> Optimized for Eco-solvent, UV & Latex Printers</p>
+                    
+                    <!-- 关键修改：margin-top: auto 强制把按钮推到底部 -->
+                    <a href="#quote" class="text-link" style="margin-top: auto; align-self: flex-start; font-weight: 600; color: #00d0ff; text-decoration: none; padding-top: 15px; display: inline-flex; align-items: center; gap: 5px;">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <!-- 同样的固定高度 550px -->
+            <div class="product-card" style="display: flex; flex-direction: column; flex: 1 1 300px; max-width: 350px; background: #111; border-radius: 8px; overflow: hidden; border: 1px solid #222; min-height: 550px; height: 100%;">
+                <img src="imgs/indexpic/floor.png" alt="Floor Solutions and Safety Films" class="product-img" loading="lazy" decoding="async" style="width: 100%; height: 250px; object-fit: cover; display: block; flex-shrink: 0;">
+                
+                <div class="product-info" style="display: flex; flex-direction: column; flex-grow: 1; padding: 20px; height: 100%;">
+                    <h3 style="margin-top: 0;">Floor Solutions</h3>
+                    <p style="flex-grow: 1;">Heavy-duty anti-slip, protective, and industrial floor films. Waterproof and scratch-resistant for high-traffic areas.</p>
+                    <p class="product-meta" style="font-size: 0.9em; color: #ccc; margin-bottom: 15px;"><i class="fas fa-info-circle"></i> Anti-slip, Protection & Printable Options</p>
+                    
+                    <a href="#quote" class="text-link" style="margin-top: auto; align-self: flex-start; font-weight: 600; color: #00d0ff; text-decoration: none; padding-top: 15px; display: inline-flex; align-items: center; gap: 5px;">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <!-- 同样的固定高度 550px -->
+            <div class="product-card" style="display: flex; flex-direction: column; flex: 1 1 300px; max-width: 350px; background: #111; border-radius: 8px; overflow: hidden; border: 1px solid #222; min-height: 550px; height: 100%;">
+                <img src="imgs/indexpic/magnetic.png" alt="Magnetic Sheets for Walls and Industrial Use" class="product-img" loading="lazy" decoding="async" style="width: 100%; height: 250px; object-fit: cover; display: block; flex-shrink: 0;">
+                
+                <div class="product-info" style="display: flex; flex-direction: column; flex-grow: 1; padding: 20px; height: 100%;">
+                    <h3 style="margin-top: 0;">Magnetic Signs</h3>
+                    <p style="flex-grow: 1;">Flexible, repositionable magnetic sheets <strong>for walls, whiteboards, retail displays, and industrial labeling</strong>. Easy to install without surface damage.</p>
+                    <p class="product-meta" style="font-size: 0.9em; color: #ccc; margin-bottom: 15px;"><i class="fas fa-info-circle"></i> General Purpose & Industrial Grade Available</p>
+                    
+                    <a href="#quote" class="text-link" style="margin-top: auto; align-self: flex-start; font-weight: 600; color: #00d0ff; text-decoration: none; padding-top: 15px; display: inline-flex; align-items: center; gap: 5px;">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <!-- 同样的固定高度 550px -->
+            <div class="product-card" style="display: flex; flex-direction: column; flex: 1 1 300px; max-width: 350px; background: #111; border-radius: 8px; overflow: hidden; border: 1px solid #222; min-height: 550px; height: 100%;">
+                <img src="imgs/indexpic/decorative.png" alt="Specialty Decor Films for Furniture" class="product-img" loading="lazy" decoding="async" style="width: 100%; height: 250px; object-fit: cover; display: block; flex-shrink: 0;">
+                
+                <div class="product-info" style="display: flex; flex-direction: column; flex-grow: 1; padding: 20px; height: 100%;">
+                    <h3 style="margin-top: 0;">Specialty Decor Films</h3>
+                    <p style="flex-grow: 1;">Premium textured films for furniture, appliances, and luxury interior decor. Vibrant colors and durable finishes.</p>
+                    <p class="product-meta" style="font-size: 0.9em; color: #ccc; margin-bottom: 15px;"><i class="fas fa-info-circle"></i> Metal, Wood Grain & Custom Patterns</p>
+                    
+                    <a href="#quote" class="text-link" style="margin-top: auto; align-self: flex-start; font-weight: 600; color: #00d0ff; text-decoration: none; padding-top: 15px; display: inline-flex; align-items: center; gap: 5px;">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Why Choose Us -->
+    <section id="why-choose" class="why-choose">
+        <div class="container why-inner">
+            <h2 class="section-title">Why Choose Liyatek Film</h2>
+            <div class="why-layout">
+                <div class="why-image-box">
+                    <!-- [重要] 此处未来可替换为 GIF：只需将 src 改为 imgs/indexpic/test.gif 即可 -->
+                    <img src="imgs/indexpic/factory.png" alt="Premium Film Production Standards" class="product-gif-ready" loading="lazy" decoding="async">
+                    <p class="img-caption">Verified Production Standards</p>
+                </div>
+                <div class="why-grid">
+                    <div class="why-item highlight">
+                        <i class="fas fa-check-circle icon-sm"></i>
+                        <h3>Full OEM & ODM Customization</h3>
+                        <p>From adhesive formulas to core sizes and packaging — we build films to your exact specs. Your brand, your rules.</p>
+                    </div>
+                    <div class="why-item">
+                        <i class="fas fa-print icon-sm"></i>
+                        <h3>Zero-Bubble Application</h3>
+                        <p>Guaranteed bubble-free installation — every time.</p>
+                    </div>
+                    <div class="why-item">
+                        <i class="fas fa-hand-sparkles icon-sm"></i>
+                        <h3>Universal Ink Compatibility</h3>
+                        <p>Works flawlessly with Eco-solvent, UV, and Latex inks.</p>
+                    </div>
+                    <div class="why-item">
+                        <i class="fas fa-cogs icon-sm"></i>
+                        <h3>Residue-Free Removal</h3>
+                        <p>Repositionable adhesive that leaves zero trace — even after months.</p>
+                    </div>
+                    <div class="why-item">
+                        <i class="fas fa-shipping-fast icon-sm"></i>
+                        <h3>Batch Consistency</h3>
+                        <p>Every roll performs identically — strict QC from start to finish.</p>
+                    </div>
+                   <div class="why-item highlight">
+                        <i class="fas fa-flask icon-sm"></i>
+                        <h3>Professional Sample Kits</h3>
+                        <p>Test before you buy. <strong>Paid samples available — fee fully refundable on first bulk order.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Promise -->
+    <section class="service-promise" style="background: #0a0a0a; padding: 60px 0; text-align: center;">
+        <div class="container">
+            <h2 class="section-title" style="font-size: 2rem;">Our Service Promise</h2>
+            <p style="color: #ccc; max-width: 800px; margin: 0 auto;">
+                We don't just sell films; we provide peace of mind. From precise sourcing to strict pre-shipment inspections, 
+                Liyatek Film acts as your eyes and hands on the ground, ensuring every roll meets your high standards before it ships.
+            </p>
+        </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates" class="certificates">
+        <div class="container">
+            <h2 class="section-title">Global Compliance Standards</h2>
+            <p style="text-align: center; color: #888; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                All our sourced products can be supplied to meet international safety and environmental standards. Certificates available upon request for specific batches.
+            </p>
+            <div class="cert-container">
+                <div class="cert-grid">
+                    <div class="cert-item" title="RoHS Compliant">
+                        <img src="imgs/indexpic/rohs.png" alt="RoHS Compliant" class="cert-img" loading="lazy" decoding="async">
+                        <span>RoHS</span>
+                    </div>
+                    <div class="cert-item" title="REACH Compliant">
+                        <img src="imgs/indexpic/reach.png" alt="REACH Compliant" class="cert-img" loading="lazy" decoding="async">
+                        <span>REACH</span>
+                    </div>
+                    <div class="cert-item" title="CE Compliant">
+                        <img src="imgs/indexpic/ce.png" alt="CE Compliant" class="cert-img" loading="lazy" decoding="async">
+                        <span>CE</span>
+                    </div>
+                    <div class="cert-item" title="MSDS Available">
+                        <img src="imgs/indexpic/msds.png" alt="MSDS Available" class="cert-img" loading="lazy" decoding="async">
+                        <span>MSDS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="quote" style="background: #000; padding: 80px 0;">
+        <div class="container">
+            <h2 class="section-title">Get A Quote / Request Samples</h2>
+       
+
+            <!-- [优化] 下载目录链接：直接跳转 WhatsApp 并预填消息 -->
+            <div style="text-align: center; margin-bottom: 30px;">
+                <!-- 请将下方的电话号码替换为你真实的 WhatsApp 号码 -->
+                <a href="https://wa.me/8612345678900?text=Hi%20Liyatek%20Film,%20I%20would%20like%20to%20request%20the%20Full%20Product%20Specification%20Sheet%20(PDF)." 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   style="color: #00d0ff; text-decoration: underline; font-size: 0.95rem; cursor: pointer; font-weight: 600;">
+                    <i class="fas fa-file-pdf"></i> Download Full Product Specification Sheet (PDF)
+                </a>
+             
+            </div>
+                  <p style="text-align: center; color: #aaa; margin-bottom: 20px; font-size: 0.95rem;">
+        📦 <strong>Not sure yet?</strong> Start with a sample kit. 
+        Fees fully refundable on first bulk order. 
+    </p>
+
+            <form class="quote-form" id="contactForm" onsubmit="return handleFormSubmit(event)">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" placeholder="Your Name (Required)" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" placeholder="Your Email (Required)" required>
+                </div>
+                <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" placeholder="Company Name">
+                </div>
+                <div class="form-group">
+                    <label>Inquiry Details *</label>
+                    <textarea placeholder="Tell us about your project, required specs, or request a paid sample kit..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="form-btn">Send Inquiry</button>
+                
+                <div id="successMsg" style="display:none; margin-top: 20px; padding: 15px; background: #28a745; color: white; border-radius: 8px; text-align: center;">
+                    <i class="fas fa-check-circle"></i> Thank you! Your inquiry has been sent successfully. We will contact you within 24 hours.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Liyatek Film</h4>
+                    <p>Empowering Print Shops & Brands Worldwide with Flexible Solutions</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#why-choose">Why Us</a></li>
+                        <li><a href="#certificates">Standards</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+<p style="color: #00d0ff; font-weight: bold; margin-bottom: 15px; font-size: 0.95rem;">
+        ⚡ Direct Response within 24 Hours.<br>
+        <span style="color: #ccc; font-weight: normal; font-size: 0.85rem;">Speak directly with the founder, not a sales bot.</span>
+    </p>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-envelope"></i> sales@liyatek.com</li>
+                        <li><i class="fas fa-phone"></i> +86 12345678 (WhatsApp)</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Shanghai, China</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Liyatek Film. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <!-- 请将下方的电话号码替换为你真实的 WhatsApp 号码 -->
+    <a href="https://wa.me/8612345678900" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-label">Chat Now</span>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.querySelector('.slider-arrow.prev');
+        const nextBtn = document.querySelector('.slider-arrow.next');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) slide.classList.add('active');
+            });
+        }
+
+        // 检查元素是否存在再添加事件监听，防止报错
+        if(prevBtn && nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(currentSlide);
+            });
+
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }, 5000);
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.form-btn');
+            const successMsg = document.getElementById('successMsg');
+            
+            if(btn) {
+                btn.textContent = 'Sending...';
+                btn.disabled = true;
+            }
+
+            setTimeout(() => {
+                if(btn) btn.style.display = 'none';
+                if(successMsg) successMsg.style.display = 'block';
+                document.querySelector('.quote-form').reset();
+            }, 1500);
+            
+            return false;
+        }
+
+        // 移动端菜单切换逻辑
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            const icon = document.querySelector('.mobile-menu-toggle i');
+            
+            if(navLinks && icon) {
+                navLinks.classList.toggle('active');
+                
+                if (navLinks.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+        }
+
+        // 点击链接后自动关闭菜单
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.querySelector('.nav-links');
+                const icon = document.querySelector('.mobile-menu-toggle i');
+                if(navLinks) navLinks.classList.remove('active');
+                if(icon) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

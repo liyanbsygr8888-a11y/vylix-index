@@ -1,0 +1,476 @@
+/* css/index.css */
+
+/* --- Hero 轮播图区域 --- */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    background: #111;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 20px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8); 
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    color: #eee;
+}
+
+/* 新增：双按钮布局 */
+.hero-btns {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* 次要按钮样式 (透明背景) */
+.btn-secondary {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 10px 28px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* 轮播图箭头图标化 */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s;
+    user-select: none;
+}
+
+.slider-arrow.prev { left: 30px; }
+.slider-arrow.next { right: 30px; }
+.slider-arrow:hover { 
+    background: #00d0ff; 
+    color: #000;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* --- NEW: Data Bar (数据栏) --- */
+.data-bar {
+    background: #0a0a0a;
+    padding: 40px 0;
+    border-bottom: 1px solid #222;
+    border-top: 1px solid #222;
+}
+
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.data-item i {
+    font-size: 32px;
+    color: #00d0ff;
+    margin-bottom: 10px;
+}
+
+.data-item h3 {
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.data-item p {
+    color: #888;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- About 页面特有 --- */
+.about {
+    background: #111;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+.about-lead {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+/* --- Products 微调 --- */
+.products {
+    background: #000;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #00d0ff;
+    font-weight: 600;
+    font-size: 14px;
+}
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Why Choose 特有布局 --- */
+.why-choose {
+    padding: 100px 0;
+    background: #000;
+}
+
+.why-inner {
+    position: relative;
+    z-index: 2;
+}
+
+/* 使用 Flex 或 Grid 重新排版左图右文 */
+.why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* 左边图片窄一点，右边文字宽一点 */
+    gap: 50px;
+    align-items: center;
+}
+
+.why-image-box {
+    position: relative;
+}
+
+.why-image-box img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 208, 255, 0.1);
+}
+
+.img-caption {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-top: 10px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.why-item {
+    background: #161616;
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 3px solid #333;
+    transition: all 0.3s;
+}
+
+.why-item:hover {
+    border-left-color: #00d0ff;
+    background: #1a1a1a;
+    transform: translateX(5px);
+}
+
+/* 给重点项加高亮背景 */
+.why-item.highlight {
+    background: rgba(0, 208, 255, 0.05);
+    border-left-color: #00d0ff;
+}
+
+.why-item i.icon-sm {
+    color: #00d0ff;
+    font-size: 20px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.why-item h3 {
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+.why-item p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* --- Certificates 特有 --- */
+.certificates {
+    background: #111;
+}
+
+.cert-container {
+    background: rgba(22,22,24,0.4);
+    padding: 35px 20px;
+    border-radius: 12px;
+}
+
+.cert-grid {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.cert-item {
+    text-align: center;
+}
+
+.cert-item span {
+    display: block;
+    margin-top: 10px;
+    color: #666;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.cert-img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all 0.3s;
+}
+
+.cert-item:hover .cert-img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* --- Quote 背景微调 --- */
+.quote {
+    background: #000;
+}
+
+/* --- NEW: Enhanced Footer --- */
+footer {
+    background: #0a0a0a;
+    padding: 60px 0 20px;
+    border-top: 1px solid #222;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 2px;
+    background: #00d0ff;
+}
+
+.footer-col p {
+    color: #888;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #888;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #00d0ff;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #888;
+    font-size: 14px;
+}
+
+.contact-list i {
+    color: #00d0ff;
+    width: 20px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #222;
+    color: #fff;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.social-links a:hover {
+    background: #00d0ff;
+    color: #000;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    border-top: 1px solid #222;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #555;
+    font-size: 13px;
+}
+
+.footer-bottom a {
+    color: #555;
+}
+
+/* --- 响应式调整 --- */
+@media(max-width: 992px) {
+    .data-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .why-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .why-image-box {
+        order: -1; /* 图片在上面 */
+        margin-bottom: 30px;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .footer-col h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .contact-list li {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 768px) {
+    .hero-content h1 {
+        font-size: 32px;
+    }
+    
+    .data-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-btns {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .btn, .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+}
